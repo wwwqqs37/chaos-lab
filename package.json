@@ -1,0 +1,10 @@
+{
+  "name": "chaos-lab",
+  "version": "1.0.0",
+  "description": "Zero-dependency nonlinear dynamics & chaos lab: double pendulum divergence, Lorenz 3D attractor & Logistic bifurcation/Lyapunov exponent",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

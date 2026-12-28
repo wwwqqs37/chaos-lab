@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>chaos-lab · 混沌动力学与非线性系统实验室</title>
+    <link rel="stylesheet" href="./styles/app.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">∞</span>
+          <div>
+            <h1>chaos-lab</h1>
+            <p class="subtitle">零依赖 RK4 混沌实验室 · 双摆微扰群 · 洛伦兹 3D 吸引子 · Logistic 分岔与 λ(r)</p>
+          </div>
+        </div>
+        <div class="meta-pills">
+          <span class="pill pill--violet">RK4 SOLVER</span>
+          <span class="pill pill--amber">LYAPUNOV λ</span>
+          <a class="pill pill--link" href="https://github.com/wwwqqs37/chaos-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="混沌实验切换">
+        <button class="tab is-active" data-mode="pendulum" type="button">01 · 双摆微扰群（蝴蝶效应）</button>
+        <button class="tab" data-mode="lorenz" type="button">02 · 洛伦兹 3D 吸引子</button>
+        <button class="tab" data-mode="logistic" type="button">03 · Logistic 分岔与 λ(r)</button>
+      </nav>
+
+      <main class="card">
+        <div class="toolbar">
+          <div class="tool-left" id="mode-hint">5 组初值仅差 <code>Δθ₁ = 0.0005 rad</code> 的双摆同台演化</div>
+          <div class="tool-right">
+            <button class="btn btn--primary" id="btn-toggle" type="button">暂停</button>
+            <button class="btn" id="btn-reset" type="button">重置</button>
+          </div>
+        </div>
+        <div class="canvas-shell">
+          <canvas id="chaos-canvas" width="960" height="500" aria-label="混沌动力学画布"></canvas>
+          <div class="hud-overlay">
+            <span id="hud-left">—</span>
+            <span id="hud-right">—</span>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>核心求解器 <code>src/chaos.js</code> 零依赖，经 <code>node --test</code> 校验能量守恒、混沌指数发散与李雅普诺夫指数符号。</span>
+        <span>Lorenz (1963) · Feigenbaum (1978) Nonlinear Dynamics.</span>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
